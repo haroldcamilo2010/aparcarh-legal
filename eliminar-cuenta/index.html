@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eliminar tu cuenta · aparcarH</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --text: #101828;
+        --muted: #475467;
+        --accent: #6d28d9;
+        --surface: #f2f4f7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1220;
+          --text: #f9fafb;
+          --muted: #98a2b3;
+          --accent: #c4b5fd;
+          --surface: #1d2939;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin-top: 2rem;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .box {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Eliminar tu cuenta de aparcarH</h1>
+      <p class="muted">aparcarH · desarrollada por Harold Nieto</p>
+
+      <h2>Desde la app (inmediato)</h2>
+      <ol>
+        <li>Abre aparcarH y toca tu foto de perfil, arriba a la derecha del mapa.</li>
+        <li>
+          Baja hasta el final de <strong>Ajustes</strong> y pulsa
+          <strong>Eliminar mi cuenta</strong>.
+        </li>
+        <li>Confirma dos veces. La cuenta y los datos se borran en ese momento.</li>
+      </ol>
+
+      <h2>Sin la app (por correo)</h2>
+      <p>
+        Escribe a
+        <a href="mailto:harold4475461@hotmail.com?subject=Eliminar%20mi%20cuenta%20de%20aparcarH"
+          >harold4475461@hotmail.com</a
+        >
+        con el asunto «Eliminar mi cuenta de aparcarH» desde el correo de la cuenta de Google con la
+        que usas la app. La eliminaremos en un plazo máximo de 30 días y te lo confirmaremos.
+      </p>
+
+      <h2>Qué se borra</h2>
+      <div class="box">
+        <ul>
+          <li>Tu perfil (nombre, correo y foto de Google).</li>
+          <li>
+            Tus vehículos, con todo su historial de aparcamientos, notas e invitaciones. Las
+            personas con las que los compartías dejarán de verlos.
+          </li>
+          <li>Tu acceso a los vehículos que otras personas te compartieron.</li>
+          <li>Los identificadores de avisos (notificaciones) de tus dispositivos.</li>
+        </ul>
+        <p>
+          En los aparcamientos que hiciste en vehículos de otras personas, la posición se conserva
+          en su historial (es suya), pero tu nombre deja de aparecer. No conservamos tus datos
+          después de la eliminación, salvo en las copias de seguridad técnicas del proveedor del
+          servidor, que se sobrescriben periódicamente.
+        </p>
+      </div>
+    </main>
+  </body>
+</html>
