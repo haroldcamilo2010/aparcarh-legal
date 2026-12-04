@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Política de privacidad · aparcarH</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --text: #101828;
+        --muted: #475467;
+        --accent: #6d28d9;
+        --surface: #f2f4f7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1220;
+          --text: #f9fafb;
+          --muted: #98a2b3;
+          --accent: #c4b5fd;
+          --surface: #1d2939;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.6 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      h1 {
+        font-size: 2rem;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 1.2rem;
+        margin-top: 2rem;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .box {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+      a {
+        color: var(--accent);
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px;
+        border-bottom: 1px solid var(--surface);
+        vertical-align: top;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Política de privacidad de aparcarH</h1>
+      <p class="muted">Última actualización: 4 de diciembre de 2026</p>
+
+      <div class="box">
+        <strong>En resumen:</strong> aparcarH guarda dónde aparcas tus vehículos para que puedas
+        volver a ellos y compartirlos con las personas que tú invitas. Para eso necesita una cuenta
+        (inicias sesión con Google) y guarda tus vehículos y aparcamientos en un servidor. No hay
+        anuncios, no vendemos datos y no seguimos tu ubicación en segundo plano: solo se registra
+        cuando tú pulsas «Aparqué aquí». Puedes eliminar tu cuenta y todos tus datos desde la app.
+      </div>
+
+      <h2>1. Responsable</h2>
+      <p>
+        aparcarH es una aplicación desarrollada por <strong>Harold Nieto</strong>. Para cualquier
+        consulta sobre privacidad puedes escribir a
+        <a href="mailto:harold4475461@hotmail.com">harold4475461@hotmail.com</a>.
+      </p>
+
+      <h2>2. Datos que trata la app</h2>
+      <table>
+        <tr>
+          <th>Dato</th>
+          <th>Para qué</th>
+          <th>Quién lo ve</th>
+        </tr>
+        <tr>
+          <td>Nombre, correo electrónico y foto de tu cuenta de Google</td>
+          <td>
+            Crear tu cuenta e identificarte. El nombre y la foto se muestran a las personas con las
+            que compartes un vehículo.
+          </td>
+          <td>Tú y los miembros de tus vehículos compartidos (el correo solo tú).</td>
+        </tr>
+        <tr>
+          <td>
+            Ubicación exacta del aparcamiento (coordenadas, precisión y dirección aproximada), fecha
+            y hora, y notas que escribas
+          </td>
+          <td>
+            Recordar dónde está aparcado cada vehículo, mostrar el historial y guiarte hasta él.
+          </td>
+          <td>Tú y las personas a las que invitas a ese vehículo.</td>
+        </tr>
+        <tr>
+          <td>Vehículos (nombre, tipo, marca, matrícula, color) y quién los comparte</td>
+          <td>Que puedas tener varios vehículos y compartirlos.</td>
+          <td>Tú y los miembros de cada vehículo.</td>
+        </tr>
+        <tr>
+          <td>Identificador de avisos del dispositivo (token push)</td>
+          <td>
+            Enviarte avisos cuando alguien aparca o mueve un vehículo compartido. Solo si activas
+            los avisos.
+          </td>
+          <td>
+            Nadie: lo usa el servidor para entregar los avisos. Se borra al desactivarlos o cerrar
+            sesión.
+          </td>
+        </tr>
+      </table>
+      <p>
+        <strong>Ubicación:</strong> la app usa tu ubicación solo mientras la tienes abierta (para
+        centrar el mapa y la brújula) o en el momento en que pulsas «Aparqué aquí», también desde la
+        pantalla del coche (Android Auto). No registra tu ubicación en segundo plano ni sigue tus
+        trayectos.
+      </p>
+      <p>
+        aparcarH <strong>no</strong> muestra anuncios, no usa el ID de publicidad, no vende datos y
+        no comparte datos con terceros con fines publicitarios.
+      </p>
+
+      <h2>3. Dónde se guardan y quién nos ayuda (encargados del tratamiento)</h2>
+      <ul>
+        <li>
+          <strong>Supabase</strong> (base de datos e inicio de sesión): servidores en Zúrich
+          (Suiza), país con nivel de protección de datos adecuado reconocido por la Unión Europea.
+          Los datos viajan siempre cifrados (HTTPS).
+        </li>
+        <li>
+          <strong>Google</strong>: inicio de sesión con Google, mapas (Google Maps) y entrega de
+          avisos (Firebase Cloud Messaging). Estos servicios reciben datos técnicos del dispositivo
+          (modelo, versión del sistema, dirección IP, identificadores técnicos) según la
+          <a href="https://policies.google.com/privacy">Política de privacidad de Google</a>, la
+          <a
+            href="https://developers.google.com/maps/documentation/android-sdk/play-data-disclosure"
+            >información de datos del SDK de Maps</a
+          >
+          y la
+          <a href="https://firebase.google.com/docs/android/play-data-disclosure">de Firebase</a>.
+        </li>
+        <li>
+          <strong>Expo</strong> (servicio de envío de avisos): recibe el token de avisos y el texto
+          del aviso para entregarlo a tu móvil.
+        </li>
+      </ul>
+      <p>
+        Una copia de tus datos se guarda también en tu móvil para que la app funcione sin conexión.
+      </p>
+
+      <h2>4. Permisos</h2>
+      <ul>
+        <li>
+          <strong>Ubicación (solo mientras usas la app):</strong> para guardar dónde aparcas,
+          centrar el mapa y la brújula.
+        </li>
+        <li>
+          <strong>Servicio en primer plano de ubicación:</strong> solo durante unos segundos, cuando
+          pulsas «Aparqué aquí» en la pantalla del coche, para obtener tu posición. Verás una
+          notificación mientras dura.
+        </li>
+        <li>
+          <strong>Notificaciones:</strong> opcional, para los avisos de vehículos compartidos.
+        </li>
+        <li><strong>Internet:</strong> para sincronizar tus vehículos y cargar el mapa.</li>
+      </ul>
+
+      <h2>5. Conservación y eliminación</h2>
+      <p>
+        Tus datos se conservan mientras tengas la cuenta. Puedes eliminar tu cuenta y todos tus
+        datos en cualquier momento desde la app: <strong>Ajustes → Eliminar mi cuenta</strong>. Se
+        borran tu perfil, tus vehículos con su historial y sus invitaciones, y tu acceso a los
+        vehículos que te compartieron. También puedes pedirlo por correo (ver
+        <a href="../eliminar-cuenta/">cómo eliminar la cuenta</a>). Al cerrar sesión se borran los
+        datos guardados en el móvil.
+      </p>
+
+      <h2>6. Tus derechos</h2>
+      <p>
+        Puedes acceder a tus datos, rectificarlos, eliminarlos, oponerte a su tratamiento o pedir su
+        portabilidad escribiendo a la dirección del apartado 1. Si no estás conforme con la
+        respuesta, puedes reclamar ante la Agencia Española de Protección de Datos (<a
+          href="https://www.aepd.es"
+          >www.aepd.es</a
+        >).
+      </p>
+
+      <h2>7. Menores</h2>
+      <p>
+        aparcarH no está dirigida a menores de 16 años y no recopila a sabiendas datos de menores.
+      </p>
+
+      <h2>8. Cambios en esta política</h2>
+      <p>
+        Si cambia la forma en que la app trata los datos, actualizaremos esta página y la fecha de
+        «Última actualización».
+      </p>
+    </main>
+  </body>
+</html>
