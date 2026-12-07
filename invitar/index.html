@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Te han invitado · aparcarH</title>
+    <!-- Vista previa del enlace en WhatsApp, Telegram… -->
+    <meta property="og:title" content="Te han invitado a un vehículo en aparcarH" />
+    <meta
+      property="og:description"
+      content="Toca para unirte y saber siempre dónde está aparcado."
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --text: #101828;
+        --muted: #475467;
+        --accent: #6d28d9;
+        --on-accent: #ffffff;
+        --surface: #f2f4f7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1220;
+          --text: #f9fafb;
+          --muted: #98a2b3;
+          --accent: #c4b5fd;
+          --on-accent: #1e1b4b;
+          --surface: #1d2939;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 48px 20px 64px;
+        text-align: center;
+      }
+      h1 {
+        font-size: 1.6rem;
+        margin: 0 0 8px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .button {
+        display: block;
+        margin: 16px 0 0;
+        padding: 16px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-decoration: none;
+        border: 0;
+        width: 100%;
+        cursor: pointer;
+      }
+      .primary {
+        background: var(--accent);
+        color: var(--on-accent);
+      }
+      .secondary {
+        background: var(--surface);
+        color: var(--text);
+      }
+      .code {
+        margin: 24px 0 0;
+        padding: 16px;
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .code strong {
+        display: block;
+        font-size: 1.6rem;
+        letter-spacing: 0.12em;
+        font-family: ui-monospace, 'Roboto Mono', monospace;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div id="ok">
+        <h1>Te han invitado a un vehículo</h1>
+        <p class="muted">
+          Únete en aparcarH y sabrás siempre dónde está aparcado. Si ya tienes la app, se abrirá y
+          te unirás automáticamente.
+        </p>
+
+        <a id="open" class="button primary" href="#">Abrir en aparcarH</a>
+        <a id="install" class="button secondary" href="#">Instalar aparcarH desde Google Play</a>
+
+        <div class="code">
+          <span class="muted">Código de invitación</span>
+          <strong id="code">—</strong>
+          <button id="copy" class="button secondary" type="button">Copiar código</button>
+        </div>
+        <p class="muted">
+          Después de instalarla, vuelve a tocar el enlace de invitación, o en la app ve a
+          <em>Mis vehículos → Unirme con un código</em>.
+        </p>
+      </div>
+
+      <div id="bad" class="hidden">
+        <h1>Enlace no válido</h1>
+        <p class="muted">
+          Este enlace de invitación está incompleto. Pide a quien te lo envió que lo comparta otra
+          vez.
+        </p>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var PACKAGE = 'com.aparcarhcno.app';
+        var PLAY_URL = 'https://play.google.com/store/apps/details?id=' + PACKAGE;
+        // Mismo alfabeto que la base de datos: sin 0/O ni 1/I/L.
+        var raw = new URLSearchParams(location.search).get('c') || '';
+        var code = raw.toUpperCase().replace(/[\s-]/g, '');
+        if (!/^[A-HJ-NP-Z2-9]{10}$/.test(code)) {
+          document.getElementById('ok').className = 'hidden';
+          document.getElementById('bad').className = '';
+          return;
+        }
+
+        var isAndroid = /Android/i.test(navigator.userAgent);
+        // Android (Chrome y navegadores integrados de WhatsApp, Telegram…): abre la app
+        // si está instalada y, si no, Google Play.
+        var appUrl = isAndroid
+          ? 'intent://invite/' +
+            code +
+            '#Intent;scheme=aparcarh;package=' +
+            PACKAGE +
+            ';S.browser_fallback_url=' +
+            encodeURIComponent(PLAY_URL) +
+            ';end'
+          : 'aparcarh://invite/' + code;
+
+        document.getElementById('code').textContent = code.slice(0, 5) + '-' + code.slice(5);
+        document.getElementById('open').href = appUrl;
+        document.getElementById('install').href = PLAY_URL;
+
+        document.getElementById('copy').addEventListener('click', function () {
+          var button = this;
+          navigator.clipboard.writeText(code).then(function () {
+            button.textContent = '¡Copiado!';
+          });
+        });
+
+        // Intento automático (algunos navegadores lo bloquean sin un toque: para eso
+        // está el botón "Abrir en aparcarH").
+        if (isAndroid) location.href = appUrl;
+      })();
+    </script>
+  </body>
+</html>
